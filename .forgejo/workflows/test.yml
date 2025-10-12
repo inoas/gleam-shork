@@ -1,0 +1,41 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  env:
+    ImageOS: ubuntu24
+    DB_DATABASE: shork_test
+    DB_USER: root
+    DB_PASSWORD: root
+
+jobs:
+  test:
+    runs-on: codeberg-tiny
+    services:
+      mysql:
+        image: "code.forgejo.org/oci/bitnami/mysql:8.4"
+        env:
+          MYSQL_DATABASE: ${{ env.DB_DATABASE }}
+          MYSQL_ROOT_PASSWORD: ${{ env.DB_PASSWORD }}
+    steps:
+      - name: debug
+        run: |
+          ss -tulpn
+      - name: Checkout repo
+        uses: actions/checkout@v4
+      - name: Setup BEAM
+        uses: https://codeberg.org/lephyrus/setup-beam@e8a7935693bee6a7c9d01506a11fffcb761f0dd5
+        with:
+          otp-version: "27"
+          gleam-version: "1.14.0"
+          rebar3-version: "3"
+          github-token: ${{ secrets.GH_ACCESS_TOKEN }}
+      - name: Download dependencies
+        run: gleam deps download
+      - name: Run tests
+        run: gleam test
+      - name: Check code formatting
+        run: gleam format --check src test

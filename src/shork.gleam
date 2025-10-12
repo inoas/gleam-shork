@@ -136,8 +136,7 @@ pub fn query_cache_time(config: Config, query_cache_time: Int) -> Config {
 /// A connection to a database against which queries can be made.
 ///
 /// Created using the `connect` function and shutdown using the `disconnect`
-// function
-
+/// function
 pub opaque type Connection {
   Connection(raw: RawConnection, disconnect: fn(Connection) -> Nil)
 }
