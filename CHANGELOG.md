@@ -5,9 +5,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 <!-- ## [Unreleased] -->
 
+## [1.5.0] - 2026-04-30
+
+- Bumped deps to be able to use `gleam_stdlib` `>= 1.0.0 and < 2.0.0`.
+
 ## [1.4.0] - 2025-10-12
 
-- Add `calendar_date` and `calendar_time_of_day` to allow setting date and time parameters
+- Add `calendar_date` and `calendar_time_of_day` to allow setting date and time
+  parameters.
 - bump version of:
   - `gleam_erlang` to 1.3.0
   - `gleam_stdlib` to 0.65.0
