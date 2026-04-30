@@ -140,6 +140,7 @@ fn truncate(connection: shork.Connection) {
     shork.query("truncate friend_group_member"),
     shork.query("truncate friend_groups"),
     shork.query("truncate shorks"),
+    shork.query("truncate dates"),
     shork.query("SET FOREIGN_KEY_CHECKS = 1;"),
   ]
   |> list.each(fn(query) {

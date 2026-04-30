@@ -2,12 +2,15 @@
 
 > [!CAUTION]
 > We have moved!
-> This repository is now located at codeberg: https://codeberg.org/ninanonemon/shork
+> This repository is now located at codeberg: 
+> <https://codeberg.org/ninanonemon/shork>
 > All development will takes place there.
 
 ---
 
-A MySQL / MariaDB database client for Gleam, based on [MySQL-OTP](https://github.com/mysql-otp/mysql-otp). Heavily inspired by [POG](https://github.com/lpil/pog)
+A MySQL / MariaDB database client for Gleam, based on
+[MySQL-OTP](https://github.com/mysql-otp/mysql-otp).
+Heavily inspired by [POG](https://github.com/lpil/pog)
 
 ```gleam
 import shork
@@ -52,27 +55,34 @@ Further documentation can be found at <https://hexdocs.pm/shork>.
 ## Development
 
 ```sh
-gleam run   # Run the project
 gleam test  # Run the tests
 ```
 
 To run tests, a mysql instance must be running with the following parameters:
 
-- host: localhost
-- port: 3306
-- user: root
-- password: root
-- database: short_test
+- host: `localhost`
+- port: `3306`
+- user: `root`
+- password: `root`
+- database: `short_test`
 
 You can start it using docker like this:
 
-```bash
-docker run -d --rm -p 3306:3306 -e MYSQL_ROOT_PASSWORD="root" -e MYSQL_DATABASE=shork_test mysql
+```sh
+docker run -d --rm -p 3306:3306 -e MYSQL_ROOT_PASSWORD="root" -e MYSQL_DATABASE=shork_test
+mysql
 ```
 
-## Acknowlement
+alternatively:
 
-This project is kindly supported by [binary butterfly](https://github.com/binary-butterfly).
+```sh
+docker compose up
+```
+
+## Acknowledgement
+
+This project is kindly supported by
+[binary butterfly](https://github.com/binary-butterfly).
 
 ## License
 
